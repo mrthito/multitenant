@@ -1,0 +1,38 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+
+/*
+|--------------------------------------------------------------------------
+| Static Domain Routes
+|--------------------------------------------------------------------------
+|
+| These routes are loaded for specific static subdomains configured in
+| config/multitenant.php under 'static_domains'.
+| Example: admin.example.com, app.example.com
+|
+*/
+
+Route::middleware(['web'])->group(function () {
+    Route::get('/', function () {
+        return view('static.home');
+    })->name('static.home');
+
+    // Example: Admin panel routes
+    Route::prefix('admin')->name('admin.')->group(function () {
+        Route::get('/dashboard', function () {
+            return view('static.admin.dashboard');
+        })->name('dashboard');
+
+        Route::get('/tenants', function () {
+            return view('static.admin.tenants');
+        })->name('tenants');
+    });
+
+    // Add your static domain routes here
+});
+
+Route::middleware(['api'])->prefix('api')->group(function () {
+    // Add your static domain API routes here
+});
+

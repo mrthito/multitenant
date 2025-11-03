@@ -1,0 +1,35 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+
+/*
+|--------------------------------------------------------------------------
+| Central Domain Routes
+|--------------------------------------------------------------------------
+|
+| These routes are loaded for the main/central domain.
+| Domains configured in config/multitenant.php under 'central_domains'.
+| Example: example.com, localhost
+|
+*/
+
+Route::middleware(['web'])->group(function () {
+    Route::get('/', function () {
+        return view('welcome');
+    })->name('home');
+
+    Route::get('/pricing', function () {
+        return view('pricing');
+    })->name('pricing');
+
+    Route::get('/features', function () {
+        return view('features');
+    })->name('features');
+
+    // Add your central domain routes here
+});
+
+Route::middleware(['api'])->prefix('api')->group(function () {
+    // Add your central domain API routes here
+});
+

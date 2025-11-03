@@ -1,0 +1,39 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+
+/*
+|--------------------------------------------------------------------------
+| Tenant Routes
+|--------------------------------------------------------------------------
+|
+| These routes are loaded only for tenant domains/subdomains.
+| They are automatically scoped to the current tenant context.
+| Example: tenant1.example.com, tenant2.example.com
+|
+*/
+
+Route::middleware(['web', 'tenant'])->group(function () {
+    Route::get('/', function () {
+        return view('tenant.dashboard', [
+            'tenant' => tenant(),
+        ]);
+    })->name('tenant.dashboard');
+
+    Route::get('/about', function () {
+        return view('tenant.about');
+    })->name('tenant.about');
+
+    // Add your tenant-specific routes here
+});
+
+Route::middleware(['api', 'tenant'])->prefix('api')->group(function () {
+    Route::get('/tenant-info', function () {
+        return response()->json([
+            'tenant' => tenant(),
+        ]);
+    });
+
+    // Add your tenant API routes here
+});
+
