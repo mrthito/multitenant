@@ -24,6 +24,9 @@ class MultiTenantServiceProvider extends ServiceProvider
     {
         $this->loadViewsFrom(__DIR__ . '/../resources/views', 'multitenant');
 
+        // Register model observers
+        $this->registerObservers();
+
         // Register domain service
         $this->app->singleton('multitenant.domain', function ($app) {
             return new Services\DomainService();
@@ -48,6 +51,15 @@ class MultiTenantServiceProvider extends ServiceProvider
                 Commands\TenantDeleteCommand::class,
             ]);
         }
+    }
+
+    /**
+     * Register model observers for automatic event dispatching.
+     */
+    protected function registerObservers(): void
+    {
+        Models\Tenant::observe(Observers\TenantObserver::class);
+        Models\Domain::observe(Observers\DomainObserver::class);
     }
 
     /**
