@@ -110,6 +110,26 @@ return [
         'separate_databases' => true,
         'shared_database' => false,
         'queue_tenancy' => true,
+        'soft_deletes' => true,
+        'tenant_verification' => true,
+        'domain_verification' => false,
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Notification Settings
+    |--------------------------------------------------------------------------
+    |
+    | Configure notification behavior for tenant events
+    |
+    */
+
+    'notifications' => [
+        'enabled' => true,
+        'send_to_owner' => true,
+        'tenant_created' => true,
+        'tenant_verified' => true,
+        'domain_added' => true,
     ],
 
     /*
